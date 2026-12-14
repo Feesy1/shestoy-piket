@@ -160,7 +160,7 @@ const Preloader = /** @constructor */ function () { // eslint-disable-line no-un
 			loaded: 0,
 			done: false,
 		};
-		const urls = {'index.wasm': 'engine.bin?v=b1d76f1cab','index.pck': 'station.bin?v=1a7aa65b79'};
+		const urls = {'index.wasm': 'engine.bin?v=b1d76f1cab','index.pck': 'station.bin?v=2c9afd032d'};
 		const resource = urls[file] || file;
 		return fetch(resource).then(async function (response) {
 			if (!response.ok) return response;

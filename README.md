@@ -1,4 +1,4 @@
-# Шестой пикет
+# 2050
 
 [Играть в браузере](https://feesy1.github.io/shestoy-piket/) · 1.1.9 WEB
 

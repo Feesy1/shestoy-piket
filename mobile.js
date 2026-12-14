@@ -166,7 +166,7 @@ function launch(){
  if(missing.length){problem('Нужен браузер с WebGL 2. Откройте ссылку в Chrome или Safari.',()=>location.reload());return}
  canvas.addEventListener('webglcontextlost',()=>problem('Память графики исчерпана. Перезапустите игру.',()=>location.reload()));
  engine=new Engine({executable:'index',canvas,canvasResizePolicy:0,gdextensionLibs:[],ensureCrossOriginIsolationHeaders:false,
-   fileSizes:{'index.wasm':38034280,'index.pck':55253588},
+   fileSizes:{'index.wasm':38034280,'index.pck':55261344},
    onProgress:(n,t)=>{
     if(!initial||pending.size)return;
     const percent=t?n/t*100:0;
