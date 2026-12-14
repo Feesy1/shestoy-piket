@@ -80,13 +80,21 @@ const web=window.PiketWeb={
     $('portraitProgress').textContent='Игра готова';
   }));
  },
- state(next,id,kind,label,count){
+ state(next,id,kind,label,count,side,tape,med,filters,light,mask){
+  this.face=side;
   const key=next+'|'+id+'|'+kind+'|'+this.touch;
   if(key!==layout){
     reset();mode=next;zone=id;tool=kind;layout=key;tray=false;
     document.body.dataset.mode=mode;document.body.dataset.zone=String(id);document.body.dataset.tool=tool;
     document.body.classList.toggle('touch',this.touch);
     render();
+  }
+  if($('replay'))$('replay').hidden=!tape;
+  if($('tray')){
+    if($('heal').dataset.qty!==String(med))$('heal').dataset.qty=med;
+    if($('filter').dataset.qty!==String(filters))$('filter').dataset.qty=filters;
+    $('light').classList.toggle('enabled',Boolean(light));
+    $('mask').classList.toggle('enabled',Boolean(mask));
   }
   const action=$('use');
   if(action){
@@ -105,7 +113,8 @@ function fit(){
  const x=Math.round(width*d/2)*2,y=Math.round(height*d/2)*2;
  if(x!==web.width||y!==web.height){
    web.width=x;web.height=y;
-   if(initial&&!engine){canvas.width=x;canvas.height=y;}
+   if(canvas.width!==x)canvas.width=x;
+   if(canvas.height!==y)canvas.height=y;
    reset();
  }
  if(portrait&&mode)blurGame();
@@ -132,11 +141,13 @@ async function fullscreen(){
 function launch(){
  document.body.classList.toggle('touch',web.touch);
  fit();
- addEventListener('resize',fit);
+ let sizeTicket;
+ const sized=()=>{clearTimeout(sizeTicket);sizeTicket=setTimeout(fit,110)};
+ addEventListener('resize',sized);
  addEventListener('orientationchange',()=>setTimeout(fit,350));
  document.addEventListener('fullscreenchange',fit);
- if(window.visualViewport)visualViewport.addEventListener('resize',fit);
- if(window.ResizeObserver)new ResizeObserver(fit).observe(stage);
+ if(window.visualViewport)visualViewport.addEventListener('resize',sized);
+ if(window.ResizeObserver)new ResizeObserver(sized).observe(stage);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)blurGame()});
  addEventListener('pagehide',blurGame);
  addEventListener('blur',blurGame);
@@ -155,7 +166,7 @@ function launch(){
  if(missing.length){problem('Нужен браузер с WebGL 2. Откройте ссылку в Chrome или Safari.',()=>location.reload());return}
  canvas.addEventListener('webglcontextlost',()=>problem('Память графики исчерпана. Перезапустите игру.',()=>location.reload()));
  engine=new Engine({executable:'index',canvas,canvasResizePolicy:0,gdextensionLibs:[],ensureCrossOriginIsolationHeaders:false,
-   fileSizes:{'index.wasm':38034280,'index.pck':55252708},
+   fileSizes:{'index.wasm':38034280,'index.pck':55253588},
    onProgress:(n,t)=>{
     if(!initial||pending.size)return;
     const percent=t?n/t*100:0;
@@ -301,8 +312,8 @@ function down(e){
    events.push(['tap',u,v]);return;
  }
  if(key==='scene'||key==='shoot'){
-   if(key==='scene'){px=u;py=v}
-   else if(!aim){px=ax<-.15?.24:.76;py=.57;rec.u=px;rec.v=py}
+   if(key==='scene'){px=u;py=v;focus=true;}
+   else if(!aim){focus=false;px=(ax<-.15||(ax<.15&&web.face<0))?.24:.76;py=.60;rec.u=px;rec.v=py}
    aim=shoot=true;
    events.push(['tap',px,py]);
    return;
@@ -328,7 +339,7 @@ function up(e){
    if(!shoot){
      const x=px,y=py;
      clearTimeout(lastTime);
-     lastTime=setTimeout(()=>{if(!shoot&&px===x&&py===y){aim=false;dirty=true}},430);
+     lastTime=setTimeout(()=>{if(!shoot&&px===x&&py===y){aim=false;focus=false;dirty=true}},430);
    }
  }else{
    if(key==='melee')melee=false;

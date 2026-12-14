@@ -69,6 +69,13 @@ body[data-mode=menu].touch #credits,body[data-mode=menu] #full,body[data-mode=pa
 
 body[data-buttons="0"]{--btn:clamp(36px,10.6dvh,60px)}
 body[data-buttons="2"]{--btn:clamp(48px,14.4dvh,85px)}
-@media (max-height:332px){body[data-buttons="2"]{--btn:43px}#use{min-height:37px;max-width:38%;right:calc(var(--in) + 2.45*var(--btn));top:var(--in)}.tray{z-index:4}}
+@media (max-height:332px){body[data-buttons="2"]{--btn:43px}#use{min-height:37px;max-width:38%;right:calc(var(--in) + max(103px,2.52*var(--btn)));top:var(--in)}.tray{z-index:4}}
 #tray{z-index:3}
 #stick,#pad button,#full{touch-action:none}
+
+.tray button.enabled{color:#ffd289;background:#653d1b66}
+.tray button[data-qty]::after{content:attr(data-qty);position:absolute;top:0;right:2px;min-width:1.35em;padding:1px 3px;border-radius:12px;background:#d1b487;color:#171515;font-size:max(11px,2.7dvh);font-weight:bold}
+.tray button[data-qty="0"]::after{background:#834b3d;color:#ffefe0}
+#winch .circle,#device .circle{width:calc(1.22*var(--btn));height:calc(1.22*var(--btn))}
+#winch{gap:calc(1.03*var(--btn))}
+#device{bottom:16%}
