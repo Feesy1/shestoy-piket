@@ -1,0 +1,63 @@
+ШЕСТОЙ ПИКЕТ    /    1.1.9 WEB
+Материалы игры
+
+Движок
+Godot Engine 4.5.1. Текст лицензии MIT и уведомления о сторонних компонентах
+находятся рядом с игрой в файлах LICENSE.txt и COPYRIGHT.txt.
+https://godotengine.org/license/
+
+Графика
+Сцены и модели подготовлены для «Шестого пикета» с помощью Blender 4.5.9 LTS.
+Основой тела и скелета Марка послужила модель персонажа,
+предоставленная для этого проекта. Бегун, крылан и панцирник получили отдельные сетки и скелеты.
+В диалогах сохранён портрет Захара из проекта, созданный в ImageGen.
+Площадь, пост, перегон, депо, машинный зал и тренировочная линия работают в 3D.
+Изображения, задававшие художественное направление, в игру не встроены.
+
+Карты поверхностей
+Poly Haven, CC0
+https://polyhaven.com/license
+asphalt_02, brown_mud_02, concrete_wall_004, cracked_concrete, red_brick_03,
+rocky_terrain_02, rusty_metal_02, snow_02, weathered_planks
+
+Звук
+Сохранены музыка и звуковая дорожка проекта. Часть эффектов подготовлена из
+материалов Kenney под CC0, с дополнительным синтезом и обработкой.
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/rpg-audio
+https://kenney.nl/assets/interface-sounds
+
+Звуки для «Шестого пикета» 1.1.9
+
+Голос бегунов
+Darsycho, Monster snarls (2018), CC0 1.0.
+https://opengameart.org/content/monster-snarls
+Использованы фрагменты пяти дорожек. Для разных фаз движения изменены
+длительность, высота, фильтрация, дыхание и ранние отражения.
+
+bonebrah, Dog Growl (2023), CC0 1.0.
+https://opengameart.org/content/dog-growl
+Короткие фрагменты записи рычания добавлены к предупреждению и броску.
+
+Голос Марка
+stilgar, Male pain grunts. Автор передал запись в общественное достояние.
+PDSounds, архив Wikimedia Commons.
+https://commons.wikimedia.org/wiki/File:Male_pain_grunts.ogg
+Фрагменты укорочены и обработаны для звучания через маску.
+
+Шаги, движение и контакт
+Kenney, Impact Sounds, RPG Audio и Interface Sounds, CC0 1.0.
+https://kenney.nl/assets/impact-sounds
+https://kenney.nl/assets/rpg-audio
+https://kenney.nl/assets/interface-sounds
+Из коротких фрагментов собраны удары и слои движения. В игру добавлены
+синтезированные шорохи, резонансы настилов и скрип под нагрузкой.
+
+CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Шрифт PT Serif © 2010 ParaType Ltd.
+SIL Open Font License 1.1, текст в FONT.txt.
+
+Распаковка данных в старых браузерах
+pako 2.1.0, лицензия MIT в PAKO.txt.
